@@ -6,6 +6,8 @@ from app.api import router
 from app.core import config
 from app.llm import ProviderError
 
+import utils.transport
+import utils.session
 app = FastAPI(title="Policy Document Assistant", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 app.include_router(router)
